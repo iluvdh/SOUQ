@@ -1,0 +1,4 @@
+repository "SOUQ/SOUQ@18968491028721@cloud"
+  path "/"
+    br "/main"
+    co "/main"
