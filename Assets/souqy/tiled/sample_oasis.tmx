@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="20" height="13" tilewidth="16" tileheight="16" infinite="0" backgroundcolor="#e2b276" nextlayerid="5" nextobjectid="65">
+ <tileset firstgid="1" source="terrain.tsx"/>
+ <tileset firstgid="209" source="water.tsx"/>
+ <tileset firstgid="401" source="objects.tsx"/>
+ <tileset firstgid="424" source="shadows.tsx"/>
+ <layer id="1" name="ground" width="20" height="13"><data encoding="csv">
+4,1,2,3,1,1,2,1,1,1,84,65,65,65,65,65,65,65,65,65,
+5,6,7,4,5,6,3,4,5,2,84,65,65,65,65,65,65,65,65,65,
+1,1,8,1,1,7,8,1,6,7,84,65,65,65,65,65,65,65,65,65,
+3,1,1,2,1,1,1,1,1,1,100,83,83,68,65,65,65,65,67,83,
+4,60,6,3,4,60,2,3,4,1,2,3,1,100,13,83,83,83,99,1,
+1,57,7,8,1,57,7,8,5,6,7,4,5,2,3,4,1,2,3,1,
+2,58,54,54,54,47,54,54,54,54,54,54,54,54,59,5,6,7,4,5,
+3,4,5,2,242,225,225,225,241,1,1,1,1,1,1,1,1,8,1,1,
+8,1,6,242,213,209,209,209,226,5,2,3,4,1,2,3,1,1,2,1,
+1,1,1,228,209,209,209,209,226,6,7,8,5,6,7,4,5,6,3,4,
+2,3,4,244,212,209,209,211,243,1,1,1,1,1,8,1,1,7,8,1,
+7,8,5,6,244,227,227,243,3,4,1,2,3,1,1,2,1,1,1,1,
+1,1,1,1,8,1,1,7,8,5,6,7,4,5,6,3,4,5,2,3
+</data></layer>
+ <layer id="2" name="cliff_extensions" width="20" height="13"><data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,10,11,11,0,0,0,0,0,0,11,
+0,0,0,0,0,0,0,0,0,0,0,0,0,10,14,11,11,11,12,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data></layer>
+ <objectgroup id="3" name="shadows (optional)" visible="0">
+  <object id="2" gid="427" x="240" y="77" width="72" height="77"/>
+  <object id="4" gid="435" x="176" y="45" width="56" height="45"/>
+  <object id="6" gid="435" x="288" y="61" width="56" height="45"/>
+  <object id="8" gid="432" x="224" y="77" width="40" height="29"/>
+  <object id="10" gid="433" x="208" y="77" width="40" height="29"/>
+  <object id="12" gid="425" x="192" y="61" width="40" height="29"/>
+  <object id="14" gid="437" x="136" y="42" width="40" height="29"/>
+  <object id="16" gid="424" x="148" y="102" width="40" height="29"/>
+  <object id="18" gid="429" x="0" y="77" width="72" height="61"/>
+  <object id="20" gid="430" x="72" y="77" width="56" height="53"/>
+  <object id="22" gid="431" x="40" y="94" width="40" height="29"/>
+  <object id="24" gid="432" x="56" y="94" width="40" height="29"/>
+  <object id="26" gid="425" x="112" y="74" width="40" height="29"/>
+  <object id="28" gid="425" x="124" y="92" width="40" height="29"/>
+  <object id="30" gid="439" x="160" y="160" width="72" height="45"/>
+  <object id="32" gid="438" x="224" y="160" width="72" height="45"/>
+  <object id="34" gid="433" x="144" y="156" width="40" height="29"/>
+  <object id="36" gid="433" x="272" y="156" width="40" height="29"/>
+  <object id="38" gid="431" x="288" y="160" width="40" height="29"/>
+  <object id="42" gid="436" x="8" y="159" width="56" height="61"/>
+  <object id="44" gid="426" x="128" y="200" width="56" height="61"/>
+  <object id="46" gid="435" x="64" y="218" width="56" height="45"/>
+  <object id="48" gid="434" x="0" y="218" width="56" height="61"/>
+  <object id="50" gid="436" x="284" y="150" width="56" height="61"/>
+  <object id="55" gid="440" x="184" y="218" width="56" height="45"/>
+  <object id="57" gid="428" x="240" y="218" width="88" height="69"/>
+  <object id="59" gid="437" x="304" y="190" width="40" height="29"/>
+  <object id="61" gid="424" x="150" y="218" width="40" height="29"/>
+ </objectgroup>
+ <objectgroup id="4" name="objects" draworder="topdown">
+  <object id="1" name="dome" gid="406" x="240" y="67" width="48" height="67"/>
+  <object id="3" name="palm_short" gid="414" x="176" y="35" width="32" height="35"/>
+  <object id="5" name="palm_short" gid="414" x="288" y="51" width="32" height="35"/>
+  <object id="7" name="jar" gid="410" x="224" y="67" width="16" height="19"/>
+  <object id="9" name="lantern" gid="412" x="208" y="67" width="16" height="19"/>
+  <object id="11" name="crate" gid="404" x="192" y="51" width="16" height="19"/>
+  <object id="13" name="shrub" gid="417" x="136" y="32" width="16" height="19"/>
+  <object id="15" name="cactus" gid="401" x="148" y="92" width="16" height="19"/>
+  <object id="17" name="house_medium" gid="408" x="0" y="67" width="48" height="51"/>
+  <object id="19" name="house_small" gid="409" x="72" y="67" width="32" height="43"/>
+  <object id="21" name="jar_big" gid="411" x="40" y="84" width="16" height="19"/>
+  <object id="23" name="jar" gid="410" x="56" y="84" width="16" height="19"/>
+  <object id="25" name="crate" gid="404" x="112" y="64" width="16" height="19"/>
+  <object id="27" name="crate" gid="404" x="124" y="82" width="16" height="19"/>
+  <object id="29" name="stall_red" gid="419" x="160" y="150" width="48" height="35"/>
+  <object id="31" name="stall_blue" gid="418" x="224" y="150" width="48" height="35"/>
+  <object id="33" name="lantern" gid="412" x="144" y="146" width="16" height="19"/>
+  <object id="35" name="lantern" gid="412" x="272" y="146" width="16" height="19"/>
+  <object id="37" name="jar_big" gid="411" x="288" y="150" width="16" height="19"/>
+  <object id="39" name="carpet_red" gid="403" x="160" y="178" width="16" height="16"/>
+  <object id="40" name="carpet_blue" gid="402" x="176" y="178" width="16" height="16"/>
+  <object id="41" name="palm_tall" gid="415" x="8" y="149" width="32" height="51"/>
+  <object id="43" name="date_palm" gid="405" x="128" y="190" width="32" height="51"/>
+  <object id="45" name="palm_short" gid="414" x="64" y="208" width="32" height="35"/>
+  <object id="47" name="palm_lean" gid="413" x="0" y="208" width="32" height="51"/>
+  <object id="49" name="palm_tall" gid="415" x="284" y="140" width="32" height="51"/>
+  <object id="51" name="reeds" gid="416" x="48" y="128" width="16" height="16"/>
+  <object id="52" name="reeds" gid="416" x="128" y="128" width="16" height="16"/>
+  <object id="53" name="reeds" gid="416" x="32" y="172" width="16" height="16"/>
+  <object id="54" name="well" gid="420" x="184" y="208" width="32" height="35"/>
+  <object id="56" name="house_large" gid="407" x="240" y="208" width="64" height="59"/>
+  <object id="58" name="shrub" gid="417" x="304" y="180" width="16" height="19"/>
+  <object id="60" name="cactus" gid="401" x="150" y="208" width="16" height="19"/>
+  <object id="62" name="hero_still" gid="421" x="222" y="186" width="16" height="16"/>
+  <object id="63" name="npc_merchant_still" gid="422" x="196" y="166" width="16" height="16"/>
+  <object id="64" name="npc_villager_still" gid="423" x="112" y="112" width="16" height="16"/>
+ </objectgroup>
+</map>
