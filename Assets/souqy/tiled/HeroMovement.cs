@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 #if ENABLE_INPUT_SYSTEM
@@ -10,21 +11,28 @@ public class HeroMovement : MonoBehaviour
     [SerializeField] private float jumpHeight = 0.8f;
     [SerializeField] private float gravity = 12f;
     [SerializeField] private Transform heroVisual;
+    [SerializeField] private LayerMask blockingLayer;
 
+    private Rigidbody2D rb;
+    private Vector2 direction;
     private Vector3 visualStartPosition;
     private float jumpOffset;
     private float verticalSpeed;
     private bool isGrounded = true;
 
+    private RaycastHit2D[] hits = new RaycastHit2D[8];
+
     private void Awake()
     {
+        rb = GetComponent<Rigidbody2D>();
+
         if (heroVisual != null)
             visualStartPosition = heroVisual.localPosition;
     }
 
     private void Update()
     {
-        Vector2 direction = Vector2.zero;
+        direction = Vector2.zero;
         bool jumpPressed = false;
 
 #if ENABLE_INPUT_SYSTEM
@@ -62,11 +70,9 @@ public class HeroMovement : MonoBehaviour
         jumpPressed = Input.GetKeyDown(KeyCode.Space);
 #endif
 
-        // Keep diagonal and straight movement at the same speed.
         direction = Vector2.ClampMagnitude(direction, 1f);
-        Vector3 movement = new Vector3(direction.x, direction.y, 0f);
-        transform.position += movement * (moveSpeed * Time.deltaTime);
 
+        // Visual jump.
         if (jumpPressed && isGrounded)
         {
             verticalSpeed = Mathf.Sqrt(2f * gravity * jumpHeight);
@@ -87,6 +93,34 @@ public class HeroMovement : MonoBehaviour
         }
 
         if (heroVisual != null)
-            heroVisual.localPosition = visualStartPosition + Vector3.up * jumpOffset;
+            heroVisual.localPosition =
+                visualStartPosition + Vector3.up * jumpOffset;
+    }
+
+    private void FixedUpdate()
+    {
+        if (direction == Vector2.zero)
+            return;
+
+        float distance = moveSpeed * Time.fixedDeltaTime;
+
+        ContactFilter2D filter = new ContactFilter2D();
+        filter.SetLayerMask(blockingLayer);
+        filter.useTriggers = false;
+
+        // Check for solid barriers before moving.
+        int count = rb.Cast(
+            direction.normalized,
+            filter,
+            hits,
+            distance + 0.01f
+        );
+
+        if (count == 0)
+        {
+            rb.MovePosition(
+                rb.position + direction * distance
+            );
+        }
     }
 }
