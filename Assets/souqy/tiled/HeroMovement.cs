@@ -14,6 +14,7 @@ public class HeroMovement : MonoBehaviour
     [SerializeField] private LayerMask blockingLayer;
 
     private Rigidbody2D rb;
+    private Animator animator;
     private Vector2 direction;
     private Vector3 visualStartPosition;
     private float jumpOffset;
@@ -27,7 +28,10 @@ public class HeroMovement : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
 
         if (heroVisual != null)
+        {
             visualStartPosition = heroVisual.localPosition;
+            animator = heroVisual.GetComponent<Animator>();
+        }
     }
 
     private void Update()
@@ -72,6 +76,9 @@ public class HeroMovement : MonoBehaviour
 
         direction = Vector2.ClampMagnitude(direction, 1f);
 
+        // Update character animation.
+        UpdateAnimation();
+
         // Visual jump.
         if (jumpPressed && isGrounded)
         {
@@ -95,6 +102,26 @@ public class HeroMovement : MonoBehaviour
         if (heroVisual != null)
             heroVisual.localPosition =
                 visualStartPosition + Vector3.up * jumpOffset;
+    }
+
+    // Select animation based on movement direction.
+    private void UpdateAnimation()
+    {
+        if (animator == null)
+            return;
+
+        int animationDirection = 0;
+
+        if (direction.x > 0)
+            animationDirection = 1;
+        else if (direction.x < 0)
+            animationDirection = 2;
+        else if (direction.y > 0)
+            animationDirection = 3;
+        else if (direction.y < 0)
+            animationDirection = 4;
+
+        animator.SetInteger("Direction", animationDirection);
     }
 
     private void FixedUpdate()
