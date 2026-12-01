@@ -1,17 +1,25 @@
 
 using UnityEngine;
+using Unity.VisualScripting;
 
 public class ThiefRun : MonoBehaviour
 {
-    [SerializeField] private float runSpeed = 2f;
+    [SerializeField] private float runSpeed = 0.8f;
     [SerializeField] private Transform[] waypoints;
+    [SerializeField] private GameObject woman;
+    [SerializeField] private LayerMask blockingLayer;
 
     private Animator animator;
+    private Collider2D thiefCollider;
     private int currentPoint = 0;
+    private bool hasStolen = false;
+
+    private RaycastHit2D[] hits = new RaycastHit2D[8];
 
     void Awake()
     {
         animator = GetComponent<Animator>();
+        thiefCollider = GetComponent<Collider2D>();
     }
 
     void Update()
@@ -24,7 +32,35 @@ public class ThiefRun : MonoBehaviour
 
         Vector3 direction = target - transform.position;
 
-        // Update running animation.
+        float distance = Mathf.Min(
+            runSpeed * Time.deltaTime,
+            direction.magnitude
+        );
+
+        ContactFilter2D filter = new ContactFilter2D();
+        filter.SetLayerMask(blockingLayer);
+        filter.useTriggers = false;
+
+        // Check for obstacles.
+        if (thiefCollider != null && distance > 0)
+        {
+            int count = thiefCollider.Cast(
+                direction.normalized,
+                filter,
+                hits,
+                distance + 0.01f
+            );
+
+            if (count > 0)
+            {
+                if (animator != null)
+                    animator.SetInteger("Direction", 0);
+
+                return;
+            }
+        }
+
+        // Update animation direction.
         if (animator != null)
         {
             int animationDirection = 0;
@@ -40,16 +76,22 @@ public class ThiefRun : MonoBehaviour
             animator.SetInteger("Direction", animationDirection);
         }
 
-        // Move towards the current waypoint.
+        // Move towards the waypoint.
         transform.position = Vector3.MoveTowards(
             transform.position,
             target,
-            runSpeed * Time.deltaTime
+            distance
         );
 
-        // Move to the next waypoint.
         if (Vector3.Distance(transform.position, target) < 0.05f)
         {
+            // Steal the niqab once.
+            if (currentPoint == 0 && !hasStolen && woman != null)
+            {
+                CustomEvent.Trigger(woman, "NiqabStolen");
+                hasStolen = true;
+            }
+
             currentPoint = (currentPoint + 1) % waypoints.Length;
         }
     }
