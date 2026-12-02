@@ -24,6 +24,7 @@ public class ThiefRun : MonoBehaviour
 
     void Update()
     {
+if(Time.timeScale==0f) return;
         if (waypoints == null || waypoints.Length == 0)
             return;
 
